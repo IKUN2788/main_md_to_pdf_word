@@ -472,7 +472,7 @@ class MainWindow(QMainWindow):
     def _convert_one_word(self, md_path: str):
         docx_name = os.path.splitext(os.path.basename(md_path))[0] + ".docx"
         docx_path = os.path.join(self.output_dir, docx_name)
-        pypandoc.convert_file(md_path, "docx", outputfile=docx_path)
+        pypandoc.convert_file(md_path, "docx", format="markdown", outputfile=docx_path)
 
     @staticmethod
     def _read_text(path: str) -> str:
